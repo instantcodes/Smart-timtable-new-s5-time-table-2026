@@ -9,7 +9,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
-<title>S6 AI · Class Board</title>
+<title>S6 CSE-A · Class Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,8 +21,8 @@
     --line: #dce2eb;
     --text: #12151c;
     --muted: #4d5869;
-    --dim: #6b778a;
-    --accent: #087f73;
+    --dim: #536176;
+    --accent: #066d62;
     --accent-dim: #d9f2ee;
     --now: #b45309;
     --now-dim: #fdecd2;
@@ -58,7 +58,7 @@
     --line: #263147;
     --text: #edf2f8;
     --muted: #aab7c9;
-    --dim: #8391a6;
+    --dim: #a1afc3;
     --accent: #5eead4;
     --accent-dim: #254e48;
     --now: #fbbf24;
@@ -222,8 +222,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100svh;
-    padding: 90px 20px 60px;
+    min-height: 0;
+    padding: 36px 20px 24px;
     text-align: center;
   }
 
@@ -255,14 +255,14 @@
     justify-content: center;
     gap: 6px;
     font-family: var(--display);
-    font-size: clamp(56px, 13vw, 128px);
+    font-size: clamp(56px, 9vw, 88px);
     font-weight: 700;
     letter-spacing: -.02em;
     line-height: .9;
     font-variant-numeric: tabular-nums;
   }
 
-  .clock .sep { color: var(--dim); animation: blink 1s steps(1) infinite; }
+  .clock .sep { color: var(--dim);  }
   .clock .sec { padding-bottom: .15em; margin-left: 6px; color: var(--accent); font-size: .4em; }
   @keyframes blink { 50% { opacity: .15; } }
 
@@ -354,7 +354,7 @@
   .row {
     position: relative;
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr) minmax(108px, auto);
+    grid-template-columns: 96px minmax(0, 1fr) minmax(150px, 30%);
     gap: 14px;
     align-items: center;
     min-height: 62px;
@@ -368,7 +368,7 @@
   .row .time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
   .row .class-info { min-width: 0; }
   .row .subj { color: var(--text); font-family: var(--display); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
-  .row .sub-code { display: inline-block; margin-top: 3px; color: var(--dim); font-size: 11px; letter-spacing: .045em; overflow-wrap: anywhere; }
+  .row .sub-code { display: block; margin-top: 3px; color: var(--dim); font-size: 11px; letter-spacing: .045em; overflow-wrap: anywhere; }
   .row .faculty { grid-column: 3; grid-row: 1; color: var(--muted); font-size: 11.5px; text-align: right; overflow-wrap: anywhere; }
 
   .row.now {
@@ -429,7 +429,7 @@
     font-size: 10.5px;
     letter-spacing: .18em;
     text-transform: uppercase;
-    animation: floaty 2.2s ease-in-out infinite;
+    text-decoration: none;
   }
 
   .scroll-cue svg { width: 14px; height: 14px; }
@@ -462,7 +462,7 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
+    touch-action: auto;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background-color: var(--panel);
@@ -629,30 +629,6 @@
 
   footer .hod { margin-top: 6px; color: var(--muted); }
   footer p { margin-top: 8px; }
-
-  .batch-switch {
-    display: inline-flex;
-    gap: 4px;
-    margin-top: 16px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--panel-2);
-  }
-
-  .batch-btn {
-    min-height: 36px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    font: 600 11px var(--mono);
-    letter-spacing: .08em;
-  }
-
-  .batch-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 
   /* ---------- responsive layout ---------- */
   @media (max-width: 1023px) {
@@ -840,6 +816,62 @@
     }
   }
 
+  section { scroll-margin-top: calc(66px + env(safe-area-inset-top, 0px)); }
+  .topbar nav { display:flex; gap:clamp(6px, 2vw, 22px); }
+  .topbar nav a { display:grid; place-items:center; min-height:44px; padding:0 4px; color:var(--muted); text-decoration:none; font:600 14px var(--display); letter-spacing:0; }
+  .topbar nav a:hover, .scroll-cue:hover { color:var(--accent); text-decoration:underline; }
+  .theme-toggle { width:44px; justify-content:center; }
+  .theme-toggle .knob { display:none; }
+  .theme-toggle .icon-track { justify-content:center; }
+  .theme-toggle .icon-track svg { width:20px; height:20px; color:var(--text); }
+  .icon-track svg:first-child, [data-theme="dark"] .icon-track svg:last-child { display:none; }
+  [data-theme="dark"] .icon-track svg:first-child { display:block; }
+  .hero .eyebrow span { font:700 21px var(--display); letter-spacing:.02em; color:var(--text); }
+  .schedule-note { font-size:13px; margin-top:5px; }
+  .hero-time { max-width:100%; }
+  .clock .sec { white-space:nowrap; }
+  .board { margin-top:22px; }
+  .board-head { flex-wrap:wrap; gap:6px; }
+  .row .sub-code { display:block; letter-spacing:.02em; }
+  .row .time small { display:block; font-size:11px; margin-top:4px; color:var(--muted); }
+  .row.now::after { content:none; }
+  .row.now .faculty { padding-right:0; }
+  .row.now .time strong { display:table; margin-top:5px; }
+  .row.now .time strong, .mobile-slot.now .mobile-slot-period { padding:3px 6px; border-radius:4px; font-size:10px; background:var(--now); color:var(--bg); }
+  .row.brk.active, .mobile-break.active { color:var(--now); background:var(--now-dim); font-weight:700; }
+  .row.empty { display:block; text-align:center; padding:22px 14px; }
+  .row.empty .time { display:none; }
+  .row.empty .subj { line-height:1.5; }
+  .wrap { max-width:100%; }
+  table.week td.cell { white-space:normal; line-height:1.4; }
+  table.week .code-tag { font-size:10px; white-space:nowrap; }
+  table.week .today-row .day-label { background:var(--panel-2); }
+  table.week .today-marker { display:block; }
+  table.week .today-row td[aria-current] { box-shadow:inset 0 0 0 2px var(--now); background:var(--now-dim); color:var(--now); }
+  .legend-card .meta { flex-wrap:wrap; gap:6px; }
+  .legend-card .meta .fac { max-width:100%; }
+  .legend-card .meta span:last-child { white-space:nowrap; }
+  .legend-card .meta, .legend-card .code-id, .mobile-slot-code, .mobile-slot-faculty { font-size:12px; }
+  .grid-scroll:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  @media (min-width:768px) {
+    .grid-scroll.overflowing + .table-scroll-hint { display:flex; }
+    .grid-scroll:not(.overflowing) + .table-scroll-hint { display:none; }
+  }
+  @media (max-width:767px) {
+    .hero { padding-top:24px; }
+    .row.now { padding-right:14px; }
+    .row .time, .row .time small { white-space:nowrap; font-size:11px; }
+    .row .faculty, .row .sub-code, .day-tab { font-size:12px; }
+    .row.brk, .mobile-break { font-size:10.5px; letter-spacing:.04em; }
+    .day-tab[aria-selected="true"] { background:var(--accent); color:var(--bg); }
+    .clock { font-size:clamp(40px, 15vw, 70px); }
+    .topbar nav a { font-size:13px; }
+  }
+  @media (max-width:359px) {
+    .topbar .brand { display:none; }
+    .mobile-slot-top { flex-wrap:wrap; gap:4px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -859,6 +891,7 @@
     <span class="brand-text brand-full">LIVE</span>
     <span class="brand-text brand-short">LIVE</span>
   </div>
+  <nav aria-label="Schedule"><a href="#today">Today</a><a href="#week">Week</a><a href="#subjects">Courses</a></nav>
   <div class="right">
     <div class="mini-clock" id="miniClock" aria-label="Current time">--:--:--</div>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
@@ -872,15 +905,10 @@
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="pageTitle">
+  <section class="hero" id="today" aria-labelledby="pageTitle">
     <div class="eyebrow">
-      <span>Timetable</span>
-      <h1 id="pageTitle" class="schedule-note">Live class schedule</h1>
-    </div>
-
-    <div class="batch-switch" role="group" aria-label="Choose batch">
-      <button class="batch-btn" type="button" data-batch="cse" aria-pressed="true">S6 CSE-A</button>
-      <button class="batch-btn" type="button" data-batch="ai" aria-pressed="false">S6 AI</button>
+      <span>S6 CSE-A · 2024–2028</span>
+      <h1 id="pageTitle" class="schedule-note">December 2026 – April 2027 · IST</h1>
     </div>
 
     <div class="hero-time">
@@ -903,10 +931,10 @@
       <div id="boardRows"></div>
     </div>
 
-    <div class="scroll-cue" aria-hidden="true">
+    <a class="scroll-cue" href="#week">
       <span>Full week below</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
-    </div>
+    </a>
   </section>
 
   <section id="week" aria-labelledby="weekHeading">
@@ -914,7 +942,7 @@
       <div class="section-head">
         <div class="eyebrow">Weekly schedule</div>
         <h2 id="weekHeading">Monday–Friday timetable</h2>
-        <p>On a phone, choose a day for a focused agenda. Tablets and desktops keep the full weekly grid.</p>
+        <p>S6 CSE-A · December 2026 – April 2027 · All times in IST</p>
       </div>
 
       <div class="mobile-week" aria-label="Weekly schedule by day">
@@ -922,7 +950,7 @@
         <div class="mobile-day-list" id="mobileDayList" role="tabpanel" tabindex="0"></div>
       </div>
 
-      <div class="grid-scroll">
+      <div class="grid-scroll" tabindex="0" role="region" aria-label="Weekly timetable, scroll horizontally for later periods">
         <table class="week" id="weekTable">
           <thead>
             <tr>
@@ -942,7 +970,7 @@
           <tbody id="weekBody"></tbody>
         </table>
       </div>
-      <p class="table-scroll-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M15 6l6 6-6 6M9 18l-6-6 6-6"/></svg>Swipe across to see every period</p>
+      <p class="table-scroll-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M15 6l6 6-6 6M9 18l-6-6 6-6"/></svg>Scroll across for later periods</p>
       <p class="legend-note">Breaks: 10:45–11:00 AM · 12:40–1:20 PM · 2:55–3:05 PM</p>
     </div>
   </section>
@@ -952,7 +980,7 @@
       <div class="section-head">
         <div class="eyebrow">Subject codes</div>
         <h2 id="subjectsHeading">Courses &amp; faculty</h2>
-        <p>Hours and credits per week, as listed on the department master timetable.</p>
+        <p>Weekly hours and course credits. FCS includes its lab. ST includes both Spoken Tutorial periods.</p>
       </div>
       <div class="legend-grid" id="legendGrid"></div>
     </div>
@@ -960,7 +988,7 @@
 </main>
 
 <footer>
-  Department of Computer Science &amp; Engineering · <span id="batchName">S6 CSE-A</span> Batch
+  Department of Computer Science &amp; Engineering
   <div class="hod">Mohabbat · Lourdes Matha College of Science and Technology</div>
   <div>College buses leave the campus at 4:10 PM</div>
   <p>Contact: <a href="https://anandhukrishnas.website" target="_blank" rel="noopener noreferrer">anandhukrishnas.website</a></p>
@@ -980,78 +1008,41 @@ const PERIODS = [
   { n: 7, start: [15, 5], end: [15, 50] }
 ];
 
-const BATCHES = {
-  cse: {
-    name: "S6 CSE-A",
-    labKeys: ["SYSLAB", "MINI", "FCSLAB"],
-    labels: {
-      ACS: "ACS", CD: "CD", FCRY: "FCRY", FCS: "FCS", DTPD: "DTPD", DIS: "DIS", ENG: "ENGLISH",
-      SYSLAB: "SYSTEMS LAB", MINI: "MINIPROJECT", ST: "ST", STLC: "ST (LC)", STAMS: "ST (AMS)",
-      FCSLAB: "FCS (LAB)", PLACE: "PLACEMENT"
-    },
-    // inLegend: false hides a subject from the "Courses & faculty" cards
-    subjects: {
-      CD: { name: "Compiler Design", code: "PCCST601", faculty: "Mr. Abhijith M S", hours: 5, credit: 4 },
-      ACS: { name: "Advanced Computing Systems", code: "PCCST602", faculty: "Ms. Vismaya R V", hours: 4, credit: 3 },
-      FCRY: { name: "Fundamentals of Cryptography", code: "PECST637", faculty: "Ms. Sheeja Beevi S", hours: 4, credit: 3 },
-      FCS: { name: "Fundamentals of Cyber Security", code: "PBCST604", faculty: "Ms. Aarsha B R", hours: 5, credit: 4 },
-      DTPD: { name: "Design Thinking and Project Development", code: "GAEST605", faculty: "Ms. Divya", hours: 3, credit: 2 },
-      DIS: { name: "Disaster Management (Open Elective)", code: "—", faculty: "Ms. Parvathy V J", hours: 4, credit: 3 },
-      ENG: { name: "Communicative English", code: "—", faculty: "—", hours: null, credit: null },
-      SYSLAB: { name: "Systems Lab (AI Lab)", code: "PCCSL607", faculty: "Mr. Abhijith M S / Ms. Vismaya R V", hours: 3, credit: 3 },
-      MINI: { name: "Miniproject (Lab D)", code: "PCCSP608", faculty: "Ms. Asha S / Ms. Liya Ashraf", hours: 3, credit: 3 },
-      ST: { name: "Spoken Tutorial (Lab D, St. Peters Lab)", code: "—", faculty: "Ms. Lekshmi Chandran / Mr. Abhijith M S", hours: 2, credit: null },
-      PLACE: { name: "Placement (St. Peters Lab)", code: "—", faculty: "Ms. Liya Ashraf", hours: 1, credit: null },
-      FCSLAB: { name: "Fundamentals of Cyber Security (Lab)", code: "PBCST604", faculty: "Ms. Aarsha B R", hours: null, credit: null, inLegend: false },
-      STLC: { name: "Spoken Tutorial (Lab D, St. Peters Lab)", code: "—", faculty: "Ms. Lekshmi Chandran", hours: null, credit: null, inLegend: false },
-      STAMS: { name: "Spoken Tutorial (Lab D, St. Peters Lab)", code: "—", faculty: "Mr. Abhijith M S", hours: null, credit: null, inLegend: false }
-    },
-    week: {
-      Monday:    ["ACS", "CD", "FCS", "CD", "ENG", "DIS", "DTPD"],
-      Tuesday:   ["DIS", "FCRY", "STLC", "FCSLAB", "SYSLAB", "SYSLAB", "SYSLAB"],
-      Wednesday: ["FCRY", "MINI", "MINI", "MINI", "ACS", "FCRY", "FCS"],
-      Thursday:  ["FCS", "ACS", "STAMS", "CD", "DTPD", "DTPD", "DIS"],
-      Friday:    ["ACS", "FCS", "CD", "DIS", "FCRY", "CD", "PLACE"]
-    }
-  },
-  ai: {
-    name: "S6 AI",
-    labKeys: ["ROBLAB", "MINI", "IDLLAB"],
-    labels: {
-      ABIS: "ABIS", RA: "R&A", AI: "AI", IDL: "IDL", DTPD: "DTPD", DIS: "DIS", ENG: "ENGLISH",
-      ROBLAB: "ROBOTICS LAB", MINI: "MINIPROJECT", ST: "ST", STAT: "ST (AT)", STSKS: "ST (SKS)",
-      PLACE: "PLACEMENT", IDLLAB: "IDL LAB"
-    },
-    subjects: {
-      ABIS: { name: "Agent Based Intelligent Systems", code: "PCCAT601", faculty: "Ms. Aarsha B R", hours: 5, credit: 4 },
-      RA: { name: "Robotics and Automation", code: "PCCAT602", faculty: "Ms. Anjana Thampy", hours: 4, credit: 3 },
-      AI: { name: "AI for Cyber Security", code: "PECAT633", faculty: "Ms. Sanjana K S", hours: 4, credit: 3 },
-      IDL: { name: "Introduction to Deep Learning", code: "PBCAT604", faculty: "Ms. Revathi V L", hours: 5, credit: 4 },
-      DTPD: { name: "Design Thinking and Project Development", code: "GAEST605", faculty: "Ms. Divya", hours: 3, credit: 2 },
-      DIS: { name: "Disaster Management (Open Elective)", code: "—", faculty: "Ms. Parvathy V J", hours: 4, credit: 3 },
-      ENG: { name: "Communicative English", code: "—", faculty: "—", hours: null, credit: null },
-      ROBLAB: { name: "Robotics Lab (Lab B)", code: "PCCAL607", faculty: "Ms. Anjana Thampy / Ms. Lekshmi Chandran", hours: 3, credit: 3 },
-      MINI: { name: "Miniproject (Lab D)", code: "PCCSP608", faculty: "Ms. Asha S / Ms. Liya Ashraf", hours: 3, credit: 3 },
-      ST: { name: "Spoken Tutorial (Internet Lab, Lab B)", code: "—", faculty: "Ms. Anjana Thampy / Ms. Sanjana K S", hours: 2, credit: null },
-      PLACE: { name: "Placement (Lab B)", code: "—", faculty: "Ms. Liya Ashraf", hours: 1, credit: null },
-      IDLLAB: { name: "Introduction to Deep Learning (Lab)", code: "PBCAT604", faculty: "Ms. Revathi V L", hours: null, credit: null, inLegend: false },
-      STAT: { name: "Spoken Tutorial (Internet Lab, Lab B)", code: "—", faculty: "Ms. Anjana Thampy", hours: null, credit: null, inLegend: false },
-      STSKS: { name: "Spoken Tutorial (Internet Lab, Lab B)", code: "—", faculty: "Ms. Sanjana K S", hours: null, credit: null, inLegend: false }
-    },
-    week: {
-      Monday:    ["RA", "IDL", "AI", "DIS", "ABIS", "RA", "IDLLAB"],
-      Tuesday:   ["ABIS", "RA", "ABIS", "IDL", "ROBLAB", "ROBLAB", "ROBLAB"],
-      Wednesday: ["AI", "ENG", "ABIS", "ABIS", "DTPD", "DTPD", "STSKS"],
-      Thursday:  ["DIS", "AI", "RA", "DIS", "MINI", "MINI", "MINI"],
-      Friday:    ["IDL", "STAT", "DIS", "IDL", "AI", "PLACE", "DTPD"]
-    }
-  }
+const SUBJECTS = {
+  CD: { name: "Compiler Design", code: "PCCST601", faculty: "Mr. Abhijith M S", hours: 5, credit: 4 },
+  ACS: { name: "Advanced Computing Systems", code: "PCCST602", faculty: "Ms. Vismaya R V", hours: 4, credit: 3 },
+  FCRY: { name: "Fundamentals of Cryptography", code: "PECST637", faculty: "Ms. Sheeja Beevi S", hours: 4, credit: 3 },
+  FCS: { name: "Fundamentals of Cyber Security", code: "PBCST604", faculty: "Ms. Aarsha B R", hours: 5, credit: 4 },
+  DTPD: { name: "Design Thinking and Project Development", code: "GAEST605", faculty: "Ms. Divya", hours: 3, credit: 2 },
+  DIS: { name: "Disaster Management (Open Elective)", code: "—", faculty: "Ms. Parvathy V J", hours: 4, credit: 3 },
+  SYS: { name: "Systems Lab (AI Lab)", code: "PCCSL607", faculty: "Mr. Abhijith M S / Ms. Vismaya R V", hours: 3, credit: 3 },
+  MINI: { name: "Miniproject (Lab D)", code: "PCCSP608", faculty: "Ms. Asha S / Ms. Liya Asharaf", hours: 3, credit: 3 },
+  ST: { name: "Spoken Tutorial (Lab D, St. Peters Lab)", code: "—", faculty: "Ms. Lekshmi Chandran / Mr. Abhijith M S", hours: 2 },
+  PLACE: { name: "Placement (St. Peters Lab)", code: "—", faculty: "Ms. Liya Asharaf", hours: 1 },
+  CE: { name: "Communicative English", code: "—", faculty: "Faculty not listed" }
 };
 
-const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+const SESSIONS = {
+  ...SUBJECTS,
+  FCSLAB: { ...SUBJECTS.FCS, name: "Fundamentals of Cyber Security Lab" },
+  LC: { ...SUBJECTS.ST, name: "Spoken Tutorial (LC)", faculty: "Ms. Lekshmi Chandran" },
+  AMS: { ...SUBJECTS.ST, name: "Spoken Tutorial (AMS)", faculty: "Mr. Abhijith M S" }
+};
 
-let batchKey = "cse";
-let B = BATCHES.cse;
+const WEEK = {
+  Monday:    ["ACS", "CD", "FCS", "CD", "CE", "DIS", "DTPD"],
+  Tuesday:   ["DIS", "FCRY", "LC", "FCSLAB", "SYS", "SYS", "SYS"],
+  Wednesday: ["FCRY", "MINI", "MINI", "MINI", "ACS", "FCRY", "FCS"],
+  Thursday:  ["FCS", "ACS", "AMS", "CD", "DTPD", "DTPD", "DIS"],
+  Friday:    ["ACS", "FCS", "CD", "DIS", "FCRY", "CD", "PLACE"]
+};
+
+const DAY_ORDER = Object.keys(WEEK);
+const SHORT_LABELS = {
+  CD: "CD", ACS: "ACS", FCRY: "FCRY", FCS: "FCS", DTPD: "DTPD", DIS: "DIS",
+  SYS: "SYSTEMS LAB", MINI: "MINIPROJECT", ST: "ST", PLACE: "PLACEMENT",
+  CE: "COMM. ENGLISH", FCSLAB: "FCS (LAB)", LC: "ST (LC)", AMS: "ST (AMS)"
+};
 
 function pad(value) {
   return String(value).padStart(2, "0");
@@ -1074,12 +1065,18 @@ function minsOfDay(value) {
   return value[0] * 60 + value[1];
 }
 
+function campusNow() {
+  const ist = new Date(Date.now() + 330 * 60000);
+  return new Date(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate(),
+    ist.getUTCHours(), ist.getUTCMinutes(), ist.getUTCSeconds());
+}
+
 function currentDayName(now) {
-  return now.toLocaleDateString(undefined, { weekday: "long" });
+  return now.toLocaleDateString("en-IN", { weekday: "long" });
 }
 
 function updateClock() {
-  const now = new Date();
+  const now = campusNow();
   let hour = now.getHours();
   const minute = now.getMinutes();
   const second = now.getSeconds();
@@ -1092,13 +1089,32 @@ function updateClock() {
   document.getElementById("ss").textContent = pad(second);
   document.getElementById("ampm").textContent = meridiem;
   document.getElementById("miniClock").textContent = pad(hour) + ":" + pad(minute) + ":" + pad(second) + " " + meridiem;
-  document.getElementById("dateLine").textContent = now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  document.getElementById("dateLine").textContent = now.toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
   return now;
+}
+
+function isCurrent(period, minutes) {
+  return minsOfDay(period.start) <= minutes && minutes < minsOfDay(period.end);
+}
+
+function nextClass(now) {
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  for (let offset = 0; offset <= 7; offset++) {
+    const date = new Date(now);
+    date.setDate(now.getDate() + offset);
+    const day = currentDayName(date);
+    if (!WEEK[day]) continue;
+    const period = PERIODS.find(p => !p.brk && (offset || minsOfDay(p.start) > minutes));
+    if (period) {
+      const name = SESSIONS[WEEK[day][period.n - 1]].name;
+      return "Next · " + (offset ? day + " " : "") + fmtTime(period.start) + " · " + name;
+    }
+  }
 }
 
 function renderToday(now) {
   const dayName = currentDayName(now);
-  const entries = B.week[dayName];
+  const entries = WEEK[dayName];
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const rows = document.getElementById("boardRows");
   const statusPill = document.getElementById("statusPill");
@@ -1109,7 +1125,7 @@ function renderToday(now) {
   if (!entries) {
     rows.innerHTML = '<div class="row empty"><span class="time">—</span><span class="class-info"><span class="subj">No classes scheduled — enjoy the weekend</span></span></div>';
     statusPill.classList.add("idle");
-    statusText.textContent = "No sessions today";
+    statusText.textContent = nextClass(now);
     document.getElementById("todayCount").textContent = "";
     return;
   }
@@ -1120,7 +1136,7 @@ function renderToday(now) {
 
   PERIODS.forEach(function(period) {
     if (period.brk) {
-      html += '<div class="row brk">Break · ' + fmtRange(period.start, period.end) + "</div>";
+      html += '<div class="row brk' + (isCurrent(period, nowMinutes) ? ' active' : '') + '">Break · ' + fmtRange(period.start, period.end) + "</div>";
       return;
     }
 
@@ -1136,31 +1152,31 @@ function renderToday(now) {
       return;
     }
 
-    const subject = B.subjects[key];
+    const subject = SESSIONS[key];
     count += 1;
     if (isNow) activeSubject = subject;
-    html += '<div class="row' + stateClass + '"><span class="time">' + fmtTime(period.start) + '</span><span class="class-info"><span class="subj">' + subject.name + '</span><span class="sub-code">' + B.labels[key] + " · " + subject.code + '</span></span><span class="faculty">' + subject.faculty + "</span></div>";
+    html += '<div class="row' + stateClass + '"><span class="time">' + fmtTime(period.start) + '<small>to ' + fmtTime(period.end) + '</small>' + (isNow ? '<strong>NOW</strong>' : '') + '</span><span class="class-info"><span class="subj">' + subject.name + '</span><span class="sub-code">' + SHORT_LABELS[key] + (subject.code === "—" ? "" : " · " + subject.code) + '</span></span><span class="faculty">' + subject.faculty + "</span></div>";
   });
 
   rows.innerHTML = html;
-  document.getElementById("todayCount").textContent = count + " sessions";
+  document.getElementById("todayCount").textContent = count + " periods";
 
   if (activeSubject) {
     statusPill.classList.remove("idle");
-    statusText.textContent = "In session: " + activeSubject.name;
+    statusText.textContent = "In session: " + activeSubject.name + " · Ends " + fmtTime(PERIODS.find(p => isCurrent(p, nowMinutes)).end);
   } else {
     statusPill.classList.add("idle");
-    statusText.textContent = "No class right now";
+    const pause = PERIODS.find(p => p.brk && nowMinutes >= minsOfDay(p.start) && nowMinutes < minsOfDay(p.end));
+    statusText.textContent = pause ? "Break until " + fmtTime(pause.end) : nextClass(now);
   }
 }
 
 function labelFor(key) {
   if (!key) return { text: "—", cls: "cell" };
   let cls = "cell";
-  if (B.labKeys.indexOf(key) >= 0) cls += " lab";
+  if (["SYS", "MINI", "FCSLAB"].includes(key)) cls += " lab";
   if (key === "PLACE") cls += " placement";
-  const code = B.subjects[key].code;
-  return { text: B.labels[key], cls: cls, code: code === "—" ? "" : code };
+  return { text: SHORT_LABELS[key], cls: cls, code: SESSIONS[key].code };
 }
 
 function renderWeekTable(now) {
@@ -1169,7 +1185,7 @@ function renderWeekTable(now) {
   let html = "";
 
   DAY_ORDER.forEach(function(day) {
-    const entries = B.week[day];
+    const entries = WEEK[day];
     const todayClass = day === today ? "today-row" : "";
     const todayLabel = day === today ? ' <span class="today-marker">● today</span>' : "";
     html += '<tr class="' + todayClass + '"><th scope="row" class="day-label">' + day + todayLabel + "</th>";
@@ -1179,7 +1195,7 @@ function renderWeekTable(now) {
         return;
       }
       const label = labelFor(entries[index]);
-      html += '<td class="' + label.cls + '">' + label.text + (label.code ? '<span class="code-tag">' + label.code + "</span>" : "") + "</td>";
+      html += '<td class="' + label.cls + '">' + label.text + (label.code && label.code !== "—" ? '<span class="code-tag">' + label.code + "</span>" : "") + "</td>";
     });
     html += "</tr>";
   });
@@ -1192,23 +1208,30 @@ let selectedMobileDay = null;
 function renderMobileWeek(now) {
   const today = currentDayName(now);
   if (!selectedMobileDay) selectedMobileDay = DAY_ORDER.indexOf(today) >= 0 ? today : DAY_ORDER[0];
-  const selectedEntries = B.week[selectedMobileDay];
+  const selectedEntries = WEEK[selectedMobileDay];
   const isToday = selectedMobileDay === today;
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const tabs = document.getElementById("dayTabs");
   const list = document.getElementById("mobileDayList");
 
-  tabs.innerHTML = DAY_ORDER.map(function(day) {
+  if (!tabs.childElementCount) tabs.innerHTML = DAY_ORDER.map(function(day) {
     const isSelected = day === selectedMobileDay;
     const shortDay = day.slice(0, 3);
     return '<button class="day-tab" id="tab-' + day + '" type="button" role="tab" aria-controls="mobileDayList" aria-selected="' + String(isSelected) + '" tabindex="' + (isSelected ? "0" : "-1") + '" data-day="' + day + '">' + shortDay + "</button>";
   }).join("");
 
+  for (const tab of tabs.children) {
+    const selected = tab.dataset.day === selectedMobileDay;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.setAttribute("aria-label", tab.dataset.day);
+    tab.tabIndex = selected ? 0 : -1;
+  }
+
   let html = '<div class="mobile-day-title"><span><strong>' + selectedMobileDay + "</strong> agenda</span>" + (isToday ? '<span class="today-marker">● today</span>' : "") + "</div>";
 
   PERIODS.forEach(function(period) {
     if (period.brk) {
-      html += '<div class="mobile-break">Break · ' + fmtRange(period.start, period.end) + "</div>";
+      html += '<div class="mobile-break' + (isToday && isCurrent(period, nowMinutes) ? ' active' : '') + '">Break · ' + fmtRange(period.start, period.end) + "</div>";
       return;
     }
 
@@ -1226,9 +1249,9 @@ function renderMobileWeek(now) {
       return;
     }
 
-    const subject = B.subjects[key];
+    const subject = SESSIONS[key];
     const periodBadge = isNow ? "NOW" : "P" + period.n;
-    html += '<article class="mobile-slot' + stateClass + '"><time>' + fmtTime(period.start) + '<span>to ' + fmtTime(period.end) + '</span></time><div class="mobile-slot-info"><div class="mobile-slot-top"><span class="mobile-slot-name">' + subject.name + '</span><span class="mobile-slot-period">' + periodBadge + '</span></div><span class="mobile-slot-code">' + B.labels[key] + " · " + subject.code + '</span><span class="mobile-slot-faculty">' + subject.faculty + "</span></div></article>";
+    html += '<article class="mobile-slot' + stateClass + '"><time>' + fmtTime(period.start) + '<span>to ' + fmtTime(period.end) + '</span></time><div class="mobile-slot-info"><div class="mobile-slot-top"><span class="mobile-slot-name">' + subject.name + '</span><span class="mobile-slot-period">' + periodBadge + '</span></div><span class="mobile-slot-code">' + SHORT_LABELS[key] + (subject.code === "—" ? "" : " · " + subject.code) + '</span><span class="mobile-slot-faculty">' + subject.faculty + "</span></div></article>";
   });
 
   list.setAttribute("aria-labelledby", "tab-" + selectedMobileDay);
@@ -1238,13 +1261,10 @@ function renderMobileWeek(now) {
 function renderLegend() {
   const grid = document.getElementById("legendGrid");
   let html = "";
-  Object.keys(B.subjects).forEach(function(key) {
-    const subject = B.subjects[key];
-    if (subject.inLegend === false) return;
-    let hours = "";
-    if (subject.hours) hours = subject.hours + " hrs";
-    if (subject.hours && subject.credit) hours += " · " + subject.credit + " cr";
-    html += '<article class="legend-card"><div class="lc-top"><span class="code">' + B.labels[key] + '</span><span class="code-id">' + subject.code + '</span></div><div class="name">' + subject.name + '</div><div class="meta"><span class="fac">' + subject.faculty + '</span><span>' + hours + "</span></div></article>";
+  Object.keys(SUBJECTS).forEach(function(key) {
+    const subject = SESSIONS[key];
+    const hours = subject.hours ? subject.hours + (subject.hours === 1 ? " hr" : " hrs") + (subject.credit ? " · " + subject.credit + " cr" : "") : "";
+    html += '<article class="legend-card"><div class="lc-top"><span class="code">' + SHORT_LABELS[key] + '</span><span class="code-id">' + (subject.code === '—' ? '' : subject.code) + '</span></div><div class="name">' + subject.name + '</div><div class="meta"><span class="fac">' + subject.faculty + '</span><span>' + hours + "</span></div></article>";
   });
   grid.innerHTML = html;
 }
@@ -1278,7 +1298,7 @@ document.getElementById("dayTabs").addEventListener("click", function(event) {
   const button = event.target.closest("button[data-day]");
   if (!button) return;
   selectedMobileDay = button.getAttribute("data-day");
-  renderMobileWeek(new Date());
+  renderMobileWeek(campusNow());
   document.getElementById("tab-" + selectedMobileDay).focus();
 });
 
@@ -1292,9 +1312,24 @@ document.getElementById("dayTabs").addEventListener("keydown", function(event) {
   if (event.key === "Home") index = 0;
   if (event.key === "End") index = DAY_ORDER.length - 1;
   selectedMobileDay = DAY_ORDER[index];
-  renderMobileWeek(new Date());
+  renderMobileWeek(campusNow());
   document.getElementById("tab-" + selectedMobileDay).focus();
 });
+
+const scroller = document.querySelector(".grid-scroll");
+function checkWidth() {
+  scroller.classList.toggle("overflowing", scroller.scrollWidth > scroller.clientWidth + 1);
+}
+window.addEventListener("resize", checkWidth);
+if (document.fonts) document.fonts.ready.then(checkWidth);
+
+function highlightWeek(now) {
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  document.querySelectorAll("#weekBody .today-row td").forEach((cell, i) => {
+    if (isCurrent(PERIODS[i], minutes)) cell.setAttribute("aria-current", "time");
+    else cell.removeAttribute("aria-current");
+  });
+}
 
 let lastDateKey = "";
 let lastMinuteKey = "";
@@ -1306,7 +1341,9 @@ function tick() {
   let dayChanged = false;
 
   if (dateKey !== lastDateKey) {
+    if (!document.getElementById("dayTabs").contains(document.activeElement)) selectedMobileDay = null;
     renderWeekTable(now);
+    checkWidth();
     renderMobileWeek(now);
     lastDateKey = dateKey;
     dayChanged = true;
@@ -1314,42 +1351,15 @@ function tick() {
 
   if (minuteKey !== lastMinuteKey) {
     renderToday(now);
+    highlightWeek(now);
     if (!dayChanged && selectedMobileDay === currentDayName(now)) renderMobileWeek(now);
     lastMinuteKey = minuteKey;
   }
 }
 
-function setBatch(key) {
-  if (!BATCHES[key]) key = "cse";
-  batchKey = key;
-  B = BATCHES[key];
-  document.title = B.name + " · Class Board";
-  document.getElementById("batchName").textContent = B.name;
-  document.querySelectorAll(".batch-btn").forEach(function(button) {
-    button.setAttribute("aria-pressed", String(button.getAttribute("data-batch") === key));
-  });
-  try {
-    localStorage.setItem("timetable-batch", key);
-  } catch (error) {}
-  renderLegend();
-  lastDateKey = "";
-  lastMinuteKey = "";
-  tick();
-}
-
-document.querySelectorAll(".batch-btn").forEach(function(button) {
-  button.addEventListener("click", function() {
-    setBatch(button.getAttribute("data-batch"));
-  });
-});
-
-let savedBatch = "cse";
-try {
-  savedBatch = localStorage.getItem("timetable-batch") || "cse";
-} catch (error) {}
-
 initTheme();
-setBatch(savedBatch);
+renderLegend();
+tick();
 setInterval(tick, 1000);
 </script>
 </body>
